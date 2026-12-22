@@ -77,3 +77,8 @@ The snippet above stays copy-paste simple. Before you ship, a few **required** s
 - **Nonprofit Receipt Service:** By default mail goes through a **shared** verified sender — fine for tests, but generic From + limited volume + shared reputation.
 - **Nonprofit Receipt Service:** For production, verify **your own** domain: `POST /v1/email/domain/verify` with `{"domain":"mail.yourco.com"}`, add the returned **SPF / DKIM / DMARC** DNS records, then send with `from: "you@mail.yourco.com"`.
 - **Nonprofit Receipt Service:** Use a dedicated subdomain and **warm it up** (ramp volume over days) to protect deliverability.
+
+## Questions people ask
+
+**Is there an SDK I should install first?**  
+No. `src/nonprofit_mail/infrai_email.py` reaches `email.send` over plain HTTP, which is why the whole setup is `python3` plus one environment variable. For a nonprofit email example that is the entire dependency story.
